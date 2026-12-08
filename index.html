@@ -10,14 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/frames/f_001.webp">
-  <link rel="preload" as="image" href="images/logo-champagne.png?v=7">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="preload" as="image" href="images/logo-champagne.png?v=10">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 
   <!-- Loader -->
   <div class="loader" id="loader" aria-hidden="true">
-    <img class="loader__logo" src="images/logo-champagne-sm.png?v=7" alt="Paradise Concierge">
+    <img class="loader__logo" src="images/logo-champagne-sm.png?v=10" alt="Paradise Concierge">
     <div class="loader__bar"><span id="loaderBar"></span></div>
   </div>
 
@@ -29,7 +29,7 @@
       <div class="scrim scrim--bottom"></div>
 
       <div class="beat beat--brand" data-start="0" data-end="0.15">
-        <h1 class="brand"><img src="images/logo-champagne.png?v=7" alt="Paradise Concierge" width="1400" height="286"></h1>
+        <h1 class="brand"><img src="images/logo-champagne.png?v=10" alt="Paradise Concierge" width="1400" height="286"></h1>
       </div>
 
       <div class="beat beat--door" data-start="0.28" data-end="0.5">
@@ -62,7 +62,7 @@
     <!-- SERVICES: full-bleed panels that stack over each other -->
     <div class="stack">
       <article class="panel">
-        <img class="panel__img" src="images/sections/aviation.webp" alt="Private jet cabin at dusk" style="object-position:38% 50%" loading="lazy">
+        <picture><source media="(min-aspect-ratio:1/1) and (min-width:700px)" srcset="images/sections/aviation-wide.webp"><img class="panel__img" src="images/sections/aviation.webp" alt="Private jet cabin at dusk" style="object-position:38% 50%" loading="lazy"></picture>
         <div class="panel__txt">
           <p class="panel__num">01 / 07</p>
           <h3 class="panel__title">Private<br>aviation</h3>
@@ -73,7 +73,7 @@
       </article>
 
       <article class="panel">
-        <img class="panel__img" src="images/sections/villa.webp" alt="Cliffside villa with infinity pool" style="object-position:62% 50%" loading="lazy">
+        <picture><source media="(min-aspect-ratio:1/1) and (min-width:700px)" srcset="images/sections/villa-wide.webp"><img class="panel__img" src="images/sections/villa.webp" alt="Cliffside villa with infinity pool" style="object-position:62% 50%" loading="lazy"></picture>
         <div class="panel__txt">
           <p class="panel__num">02 / 07</p>
           <h3 class="panel__title">Villas</h3>
@@ -84,7 +84,7 @@
       </article>
 
       <article class="panel">
-        <img class="panel__img" src="images/sections/yacht.webp" alt="Superyacht at sunset" style="object-position:70% 50%" loading="lazy">
+        <picture><source media="(min-aspect-ratio:1/1) and (min-width:700px)" srcset="images/sections/yacht-wide.webp"><img class="panel__img" src="images/sections/yacht.webp" alt="Superyacht at sunset" style="object-position:70% 50%" loading="lazy"></picture>
         <div class="panel__txt">
           <p class="panel__num">03 / 07</p>
           <h3 class="panel__title">Yachts</h3>
@@ -95,7 +95,7 @@
       </article>
 
       <article class="panel">
-        <img class="panel__img" src="images/sections/journeys.webp" alt="Terrace above the Amalfi coast" style="object-position:68% 50%" loading="lazy">
+        <picture><source media="(min-aspect-ratio:1/1) and (min-width:700px)" srcset="images/sections/journeys-wide.webp"><img class="panel__img" src="images/sections/journeys.webp" alt="Terrace above the Amalfi coast" style="object-position:68% 50%" loading="lazy"></picture>
         <div class="panel__txt">
           <p class="panel__num">04 / 07</p>
           <h3 class="panel__title">Journeys</h3>
@@ -106,7 +106,7 @@
       </article>
 
       <article class="panel">
-        <img class="panel__img" src="images/sections/rare.webp" alt="Rare watch and handbag on black marble" style="object-position:34% 50%" loading="lazy">
+        <picture><source media="(min-aspect-ratio:1/1) and (min-width:700px)" srcset="images/sections/rare-wide.webp"><img class="panel__img" src="images/sections/rare.webp" alt="Rare watch and handbag on black marble" style="object-position:34% 50%" loading="lazy"></picture>
         <div class="panel__txt">
           <p class="panel__num">05 / 07</p>
           <h3 class="panel__title">Rare<br>acquisitions</h3>
@@ -117,7 +117,7 @@
       </article>
 
       <article class="panel">
-        <img class="panel__img" src="images/sections/estate.webp" alt="Modern glass mansion at night" style="object-position:40% 50%" loading="lazy">
+        <picture><source media="(min-aspect-ratio:1/1) and (min-width:700px)" srcset="images/sections/estate-wide.webp"><img class="panel__img" src="images/sections/estate.webp" alt="Modern glass mansion at night" style="object-position:40% 50%" loading="lazy"></picture>
         <div class="panel__txt">
           <p class="panel__num">06 / 07</p>
           <h3 class="panel__title">Exclusive<br>real estate</h3>
@@ -140,8 +140,9 @@
 
     <!-- NO MEMBERSHIP -->
     <section class="feature" id="model">
-      <img class="feature__img" data-parallax src="images/sections/key.webp" alt="" loading="lazy">
+      <picture><source media="(min-aspect-ratio:1/1) and (min-width:700px)" srcset="images/sections/key-wide.webp"><img class="feature__img" data-parallax src="images/sections/key.webp" alt="" loading="lazy"></picture>
       <div class="feature__shade"></div>
+      <div class="feature__inner">
       <div class="feature__top">
         <p class="eyebrow reveal">How we’re different</p>
         <h2 class="statement reveal">No membership.<br>No retainer.<br><em>Only what we do for you.</em></h2>
@@ -149,6 +150,7 @@
       <div class="feature__bottom">
         <p class="body reveal">Most concierge services begin with an annual fee, before you know how they’ll help. We work differently. You pay per task — no commitments, no subscriptions, no hidden terms.</p>
         <p class="body body--dim reveal">We are confident in our standard. So we let you judge it in action.</p>
+      </div>
       </div>
     </section>
 
@@ -170,14 +172,14 @@
 
     <!-- CONFIDENTIALITY + CTA -->
     <section class="feature feature--seal" id="request">
-      <img class="feature__img" data-parallax src="images/sections/seal.webp" alt="" loading="lazy">
+      <picture><source media="(min-aspect-ratio:1/1) and (min-width:700px)" srcset="images/sections/seal-wide.webp"><img class="feature__img" data-parallax src="images/sections/seal.webp" alt="" loading="lazy"></picture>
       <div class="feature__shade"></div>
       <div class="feature__top">
         <p class="eyebrow reveal">Confidentiality</p>
         <h2 class="display reveal">Your requests, purchases and personal information<br><em>stay strictly between us.</em></h2>
       </div>
       <div class="feature__bottom feature__bottom--cta">
-        <a class="btn reveal" id="ctaMain" href="mailto:hello@example.com?subject=Request">Make your first request</a>
+        <a class="btn reveal" id="ctaMain" href="mailto:hello@example.com?subject=Request" data-open-request>Make your first request</a>
         <p class="small reveal">A personal manager will reply to you directly.</p>
         <footer class="foot">© <span id="year"></span> Paradise Concierge</footer>
       </div>
@@ -185,8 +187,84 @@
   </main>
 
   <!-- Floating CTA (appears after the intro) -->
-  <a class="fab" id="fab" href="mailto:hello@example.com?subject=Request">Request</a>
+  <a class="fab" id="fab" href="mailto:hello@example.com?subject=Request" data-open-request>Request</a>
 
-  <script src="js/main.js?v=7"></script>
+
+  <!-- REQUEST MODAL -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel">
+      <button class="modal__close" type="button" aria-label="Close" data-close><span></span><span></span></button>
+
+      <form id="requestForm" novalidate>
+        <header class="modal__head">
+          <p class="eyebrow">Private request</p>
+          <h2 class="modal__title" id="modalTitle">Make your <em>first request</em></h2>
+          <p class="modal__sub">A personal manager will reply to you directly.</p>
+        </header>
+
+        <div class="field" data-field="name">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Full name">
+          <span class="err" aria-live="polite"></span>
+        </div>
+
+        <div class="field" data-field="interest">
+          <label for="f-interest">What are you interested in?</label>
+          <div class="select">
+            <select id="f-interest" name="interest" required>
+              <option value="" selected disabled>Select a service</option>
+              <option>Private aviation</option>
+              <option>Villas</option>
+              <option>Yachts</option>
+              <option>Journeys</option>
+              <option>Rare acquisitions</option>
+              <option>Exclusive real estate</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <span class="err" aria-live="polite"></span>
+        </div>
+
+        <div class="field field--other" data-field="details" hidden>
+          <label for="f-details">Tell us what you have in mind</label>
+          <textarea id="f-details" name="details" rows="3" placeholder="Anything at all"></textarea>
+          <span class="err" aria-live="polite"></span>
+        </div>
+
+        <fieldset class="field" data-field="method">
+          <legend>How should we reach you?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="method" value="phone"><span>Phone</span></label>
+            <label class="chip"><input type="radio" name="method" value="whatsapp"><span>WhatsApp</span></label>
+            <label class="chip"><input type="radio" name="method" value="telegram"><span>Telegram</span></label>
+            <label class="chip"><input type="radio" name="method" value="email"><span>Email</span></label>
+          </div>
+          <span class="err" aria-live="polite"></span>
+        </fieldset>
+
+        <div class="field field--contact" data-field="contact" hidden>
+          <label for="f-contact" id="contactLabel">Phone number</label>
+          <input id="f-contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 555 123 4567">
+          <span class="err" aria-live="polite"></span>
+        </div>
+
+        <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <button class="btn btn--solid" type="submit" id="submitBtn">Send request</button>
+        <p class="modal__error" id="formError" role="alert" hidden></p>
+        <p class="modal__note">Your information stays strictly confidential.</p>
+      </form>
+
+      <div class="modal__done" id="formDone" hidden>
+        <div class="done__ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2 class="modal__title">Thank you.</h2>
+        <p class="modal__sub" id="doneText">Your request has been received. A personal manager will contact you shortly.</p>
+        <button class="btn" type="button" data-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=10"></script>
 </body>
 </html>

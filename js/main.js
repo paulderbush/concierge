@@ -2,8 +2,15 @@
   'use strict';
 
   /* ---------- Config ---------- */
-  const FRAME_COUNT = 201;                       // assets/frames/f_001.webp … f_201.webp
-  const FRAME_PATH = i => `assets/frames/f_${String(i + 1).padStart(3, '0')}.webp`;
+  const FRAME_COUNT = 201;                       // f_001.webp … f_201.webp in each set
+  const FRAME_DIRS = { v: 'assets/frames', h: 'assets/frames-h' };   // v = vertical (phones), h = horizontal (desktop)
+  const WIDE_MQ = window.matchMedia('(min-aspect-ratio: 1/1) and (min-width: 700px)');
+
+  /* Request form: where submissions go.
+     Set FORM_ENDPOINT to a URL that accepts a JSON POST (e.g. https://formspree.io/f/xxxxxxx).
+     While it is empty the form falls back to opening a pre-filled email to FALLBACK_EMAIL. */
+  const FORM_ENDPOINT = '';
+  const FALLBACK_EMAIL = 'hello@example.com';
   const EASE = 0.14;                             // scroll smoothing (0..1, higher = snappier)
   const READY_FRAMES = 24;                       // hide loader once this many frames are in
 
@@ -21,7 +28,10 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   /* ---------- Frame loading (first frame instantly, rest progressively) ---------- */
-  const frames = new Array(FRAME_COUNT);
+  const framesBy = { v: new Array(FRAME_COUNT), h: new Array(FRAME_COUNT) };
+  const started = { v: false, h: false };
+  let mode = WIDE_MQ.matches ? 'h' : 'v';
+  let frames = framesBy[mode];
   let loaded = 0;
   let ready = false;
 
@@ -35,27 +45,30 @@
     if (loaded === 1) needsDraw = true;
   }
 
-  function loadFrame(i) {
+  function loadFrame(set, i) {
     return new Promise(resolve => {
       const img = new Image();
       img.decoding = 'async';
-      img.onload = () => { frames[i] = img; markLoaded(); resolve(); };
+      img.onload = () => { framesBy[set][i] = img; markLoaded(); resolve(); };
       img.onerror = () => resolve();
-      img.src = FRAME_PATH(i);
+      img.src = `${FRAME_DIRS[set]}/f_${String(i + 1).padStart(3, '0')}.webp`;
     });
   }
 
-  async function loadAll() {
-    await loadFrame(0);
+  async function loadAll(set) {
+    if (started[set]) return;
+    started[set] = true;
+    const fr = framesBy[set];
+    await loadFrame(set, 0);
     // spread loading so scrubbing works early at any position: coarse pass, then fill in
     const order = [];
     const seen = new Set();
     for (const step of [16, 8, 4, 2, 1]) {
       for (let i = 0; i < FRAME_COUNT; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
     }
-    const queue = order.filter(i => !frames[i]);
+    const queue = order.filter(i => !fr[i]);
     const workers = Array.from({ length: 6 }, async () => {
-      while (queue.length) await loadFrame(queue.shift());
+      while (queue.length) await loadFrame(set, queue.shift());
     });
     await Promise.all(workers);
   }
@@ -89,9 +102,10 @@
     if (!img) return;
     const W = canvas.width, H = canvas.height;
     const ir = img.naturalWidth / img.naturalHeight;
+    const cr = W / H;
     let w, h;
-    // always fit the frame's full height: phones crop a little at the sides, wide screens show it centred
-    h = H; w = H * ir;
+    // cover: fill the screen, cropping the overflow (sides on phones, top/bottom on 16:10 screens)
+    if (cr > ir) { w = W; h = W / ir; } else { h = H; w = H * ir; }
     const x = (W - w) / 2, y = (H - h) / 2;
     ctx.fillStyle = '#0a0506';
     ctx.fillRect(0, 0, W, H);
@@ -167,14 +181,183 @@
   }
 
   window.addEventListener('scroll', readScroll, { passive: true });
-  window.addEventListener('resize', () => { resize(); readScroll(); });
-  window.addEventListener('orientationchange', () => setTimeout(() => { resize(); readScroll(); }, 250));
+  window.addEventListener('resize', () => { switchMode(); resize(); readScroll(); });
+  window.addEventListener('orientationchange', () => setTimeout(() => { switchMode(); resize(); readScroll(); }, 250));
+
+  function switchMode() {
+    const next = WIDE_MQ.matches ? 'h' : 'v';
+    if (next === mode) return;
+    mode = next;
+    frames = framesBy[mode];
+    needsDraw = true;
+    loadAll(mode);
+  }
 
   resize();
   readScroll();
   current = target;
   requestAnimationFrame(tick);
-  loadAll();
+  loadAll(mode);
+
+  /* ---------- Request modal ---------- */
+  const modal = document.getElementById('modal');
+  const form = document.getElementById('requestForm');
+  const done = document.getElementById('formDone');
+  const doneText = document.getElementById('doneText');
+  const submitBtn = document.getElementById('submitBtn');
+  const formError = document.getElementById('formError');
+  const fName = form.elements.name, fInterest = form.elements.interest, fDetails = form.elements.details;
+  const fContact = form.elements.contact;
+  const detailsField = form.querySelector('[data-field="details"]');
+  const contactField = form.querySelector('[data-field="contact"]');
+  const contactLabel = document.getElementById('contactLabel');
+  let lastFocus = null;
+
+  const METHODS = {
+    phone:    { label: 'Phone number',      type: 'tel',   mode: 'tel',   ac: 'tel',   ph: '+1 555 123 4567' },
+    whatsapp: { label: 'WhatsApp number',   type: 'tel',   mode: 'tel',   ac: 'tel',   ph: '+1 555 123 4567' },
+    telegram: { label: 'Telegram username', type: 'text',  mode: 'text',  ac: 'off',   ph: '@username' },
+    email:    { label: 'Email address',     type: 'email', mode: 'email', ac: 'email', ph: 'name@example.com' }
+  };
+
+  function setErr(name, msg) {
+    const f = form.querySelector(`[data-field="${name}"]`);
+    if (!f) return;
+    f.classList.toggle('has-error', !!msg);
+    f.querySelector('.err').textContent = msg || '';
+  }
+
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.documentElement.classList.add('modal-open');
+    requestAnimationFrame(() => modal.classList.add('is-open'));
+    setTimeout(() => { if (!done.hidden) return; fName.focus({ preventScroll: true }); }, 350);
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-open');
+    document.documentElement.classList.remove('modal-open');
+    setTimeout(() => {
+      modal.hidden = true;
+      if (!done.hidden) { done.hidden = true; form.hidden = false; form.reset(); syncMethod(); syncInterest(); }
+    }, 350);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  function syncInterest() {
+    const other = fInterest.value === 'Other';
+    detailsField.hidden = !other;
+    if (!other) setErr('details', '');
+  }
+
+  function syncMethod() {
+    const m = form.elements.method.value;
+    const cfg = METHODS[m];
+    contactField.hidden = !cfg;
+    if (!cfg) return;
+    contactLabel.textContent = cfg.label;
+    fContact.type = cfg.type;
+    fContact.inputMode = cfg.mode;
+    fContact.autocomplete = cfg.ac;
+    fContact.placeholder = cfg.ph;
+    fContact.value = '';
+    setErr('contact', '');
+    if (modal.classList.contains('is-open')) fContact.focus({ preventScroll: true });
+  }
+
+  function validate() {
+    let ok = true;
+    const name = fName.value.trim();
+    if (name.length < 2) { setErr('name', 'Please enter your name'); ok = false; } else setErr('name', '');
+    if (!fInterest.value) { setErr('interest', 'Please choose an option'); ok = false; } else setErr('interest', '');
+    if (fInterest.value === 'Other' && fDetails.value.trim().length < 3) { setErr('details', 'Tell us a little about your request'); ok = false; } else setErr('details', '');
+    const m = form.elements.method.value;
+    if (!m) { setErr('method', 'Please choose how to reach you'); ok = false; } else {
+      setErr('method', '');
+      let v = fContact.value.trim(), msg = '';
+      if (m === 'phone' || m === 'whatsapp') {
+        const digits = v.replace(/\D/g, '');
+        if (!/^[+\d\s().-]+$/.test(v) || digits.length < 7 || digits.length > 15) msg = 'Enter a valid phone number, e.g. +1 555 123 4567';
+      } else if (m === 'telegram') {
+        if (v && v[0] !== '@') { v = '@' + v; fContact.value = v; }
+        if (!/^@[A-Za-z0-9_]{5,32}$/.test(v)) msg = 'Enter your Telegram username, e.g. @username';
+      } else if (m === 'email') {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = 'Enter a valid email address';
+      }
+      setErr('contact', msg);
+      if (msg) ok = false;
+    }
+    return ok;
+  }
+
+  function showDone(text) {
+    if (text) doneText.textContent = text;
+    form.hidden = true;
+    done.hidden = false;
+  }
+
+  async function submitForm(e) {
+    e.preventDefault();
+    formError.hidden = true;
+    if (!validate()) {
+      const first = form.querySelector('.has-error input, .has-error select, .has-error textarea');
+      if (first) first.focus({ preventScroll: false });
+      return;
+    }
+    if (form.elements.company.value) { showDone(); return; }          // honeypot: silently drop bots
+    const data = {
+      name: fName.value.trim(),
+      interest: fInterest.value,
+      details: fInterest.value === 'Other' ? fDetails.value.trim() : '',
+      contact_method: form.elements.method.value,
+      contact: fContact.value.trim(),
+      page: location.href,
+      sent_at: new Date().toISOString()
+    };
+    if (!FORM_ENDPOINT) {
+      const body = [`Name: ${data.name}`, `Interested in: ${data.interest}`, data.details && `Details: ${data.details}`,
+        `Contact via ${data.contact_method}: ${data.contact}`].filter(Boolean).join('\n');
+      location.href = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent('Request — ' + data.interest)}&body=${encodeURIComponent(body)}`;
+      showDone('Your email app should now open with your request ready to send. Please press send to complete it.');
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.classList.add('is-loading');
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      showDone();
+    } catch (err) {
+      formError.textContent = 'We could not send your request. Please try again in a moment.';
+      formError.hidden = false;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('is-loading');
+    }
+  }
+
+  document.querySelectorAll('[data-open-request]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openModal(); }));
+  modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeModal));
+  fInterest.addEventListener('change', () => { syncInterest(); setErr('interest', ''); });
+  form.querySelectorAll('input[name="method"]').forEach(r => r.addEventListener('change', () => { setErr('method', ''); syncMethod(); }));
+  form.addEventListener('input', e => { const f = e.target.closest('[data-field]'); if (f && f.classList.contains('has-error')) setErr(f.dataset.field, ''); });
+  form.addEventListener('submit', submitForm);
+
+  document.addEventListener('keydown', e => {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (e.key !== 'Tab') return;
+    const f = [...modal.querySelectorAll('button, input, select, textarea, a[href]')].filter(el => !el.disabled && el.offsetParent !== null && !el.classList.contains('hp'));
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver(entries => {
