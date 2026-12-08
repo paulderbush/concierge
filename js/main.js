@@ -14,6 +14,7 @@
   const cue = document.getElementById('cue');
   const fab = document.getElementById('fab');
   const requestEl = document.getElementById('request');
+  const modelEl = document.getElementById('model');
   const loader = document.getElementById('loader');
   const loaderBar = document.getElementById('loaderBar');
 
@@ -120,8 +121,35 @@
       el.style.transform = `translateY(${((1 - o) * 14).toFixed(1)}px)`;
     }
     cue.style.opacity = (1 - clamp(p / 0.04)).toFixed(2);
-    const reqTop = requestEl.getBoundingClientRect().top;
-    fab.classList.toggle('is-on', (p > 0.97 || hero.getBoundingClientRect().bottom < 0) && reqTop > window.innerHeight * 0.55);
+    const vh = window.innerHeight;
+    const over = el => { const r = el.getBoundingClientRect(); return r.top < vh * 0.7 && r.bottom > vh * 0.3; };
+    fab.classList.toggle('is-on', (p > 0.97 || hero.getBoundingClientRect().bottom < 0) && !over(requestEl) && !over(modelEl));
+  }
+
+  /* ---------- Service panels + parallax ---------- */
+  const panels = [...document.querySelectorAll('.panel')];
+  const parallaxEls = [...document.querySelectorAll('[data-parallax]')];
+
+  function updatePanels() {
+    const vh = window.innerHeight;
+    panels.forEach((el, i) => {
+      const top = el.getBoundingClientRect().top;
+      if (top > vh * 1.2) return;
+      const enter = clamp(1 - top / vh);                         // 0 → 1 while sliding in
+      const next = panels[i + 1];
+      const cover = next ? clamp(1 - next.getBoundingClientRect().top / vh) : 0;
+      const t = smooth(clamp((enter - 0.4) / 0.5));
+      el.style.setProperty('--to', (t * (1 - cover * 1.4 > 0 ? 1 - cover * 1.4 : 0)).toFixed(3));
+      el.style.setProperty('--ty', ((1 - t) * 26).toFixed(1) + 'px');
+      el.style.setProperty('--dim', (cover * 0.8).toFixed(3));
+      el.style.setProperty('--sc', (1.09 - 0.09 * enter + cover * 0.05).toFixed(4));
+    });
+    parallaxEls.forEach(el => {
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      const off = (r.top + r.height / 2 - vh / 2) * -0.1;
+      el.style.setProperty('--py', off.toFixed(1) + 'px');
+    });
   }
 
   function tick() {
@@ -134,6 +162,7 @@
       needsDraw = false;
     }
     updateBeats(current);
+    updatePanels();
     requestAnimationFrame(tick);
   }
 
