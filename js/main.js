@@ -11,7 +11,7 @@
      (GitHub Pages, the custom domain) set REMOTE_ENDPOINT to the Worker's full URL, e.g.
      'https://concierge.<account>.workers.dev/api/request'. While it is empty the form falls back to
      opening a pre-filled email to FALLBACK_EMAIL. */
-  const REMOTE_ENDPOINT = '';
+  const REMOTE_ENDPOINT = 'https://concierge.stastrotskymedia.workers.dev/api/request';
   const FORM_ENDPOINT = location.hostname.endsWith('workers.dev') ? '/api/request' : REMOTE_ENDPOINT;
   const FALLBACK_EMAIL = 'hello@example.com';
   const EASE = 0.14;                             // scroll smoothing (0..1, higher = snappier)
