@@ -27,7 +27,7 @@ em{font-style:italic;color:var(--gold)}
   transition:opacity .9s ease,visibility .9s;
 }
 .loader.is-done{opacity:0;visibility:hidden}
-.loader__brand{font-family:var(--serif);font-size:15px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+.loader__logo{width:180px;height:auto;display:block}
 .loader__bar{width:120px;height:1px;background:var(--line);overflow:hidden}
 .loader__bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s linear}
 
@@ -51,12 +51,9 @@ em{font-style:italic;color:var(--gold)}
   font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);
   margin-bottom:22px;font-weight:400;
 }
-.brand{
-  font-family:var(--serif);font-weight:300;font-size:clamp(36px,10.6vw,72px);
-  line-height:1;letter-spacing:.12em;padding-left:.12em;text-transform:uppercase;margin-bottom:26px;
-  text-shadow:0 2px 30px rgba(0,0,0,.6);
-}
-.lede{font-size:14px;letter-spacing:.06em;color:var(--muted)}
+.brand{margin:0 auto 30px;width:min(78vw,420px);filter:drop-shadow(0 2px 24px rgba(0,0,0,.65))}
+.brand img{display:block;width:100%;height:auto}
+.lede{text-wrap:balance;font-size:14px;letter-spacing:.06em;color:var(--muted)}
 .whisper{
   font-family:var(--serif);font-weight:300;font-size:clamp(26px,7.6vw,40px);line-height:1.2;
   text-shadow:0 2px 24px rgba(0,0,0,.7);
@@ -69,7 +66,7 @@ em{font-style:italic;color:var(--gold)}
 .cue{
   position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;gap:10px;
-  font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);
+  font-size:11px;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:var(--gold);
   transition:opacity .4s;
 }
 .cue i{display:block;width:1px;height:38px;background:linear-gradient(to bottom,var(--gold),transparent);transform-origin:top;animation:cue 2.2s ease-in-out infinite}
@@ -144,7 +141,6 @@ em{font-style:italic;color:var(--gold)}
 /* larger screens: vertical edition is shown as a centred column for now */
 @media (min-width:760px){
   .wrap{max-width:620px}
-  .brand{font-size:68px}
 }
 @media (prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
