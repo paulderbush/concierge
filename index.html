@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Private Concierge — Luxury concierge. No membership fees.</title>
+  <meta name="description" content="Luxury concierge without membership fees. Private aviation, villas, yachts, rare acquisitions and exclusive real estate — you pay only for what we do for you.">
+  <meta name="theme-color" content="#070405">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/frames/f_001.webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__brand">Private Concierge</div>
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <!-- HERO: scroll-driven door → keyhole → inside -->
+  <section class="hero" id="hero">
+    <div class="stage">
+      <canvas id="canvas" aria-label="A closed door; the camera flies through its keyhole into a private penthouse."></canvas>
+      <div class="scrim scrim--top"></div>
+      <div class="scrim scrim--bottom"></div>
+
+      <div class="beat beat--brand" data-start="0" data-end="0.15">
+        <p class="eyebrow">Luxury concierge</p>
+        <h1 class="brand">Private<br>Concierge</h1>
+        <p class="lede">No membership. You pay only for what we do.</p>
+      </div>
+
+      <div class="beat beat--door" data-start="0.28" data-end="0.5">
+        <p class="whisper">Some doors<br><em>don’t open for everyone.</em></p>
+      </div>
+
+      <div class="beat beat--inside" data-start="0.8" data-end="1" data-hold>
+        <p class="eyebrow">Welcome inside</p>
+        <h2 class="display">Whatever you need.<br><em>Arranged.</em></h2>
+      </div>
+
+      <div class="cue" id="cue" aria-hidden="true">
+        <span>Scroll</span>
+        <i></i>
+      </div>
+    </div>
+  </section>
+
+  <main class="content">
+
+    <!-- WHAT WE ARRANGE -->
+    <section class="sec" id="services">
+      <div class="wrap">
+        <p class="eyebrow reveal">What we arrange</p>
+        <h2 class="display reveal">Every kind of luxury.<br><em>One conversation.</em></h2>
+
+        <ul class="services">
+          <li class="reveal"><span class="num">01</span><div><h3>Private aviation</h3><p>Jets and charters, any route, on your schedule.</p></div></li>
+          <li class="reveal"><span class="num">02</span><div><h3>Villas &amp; yachts</h3><p>Residences and vessels, anywhere in the world.</p></div></li>
+          <li class="reveal"><span class="num">03</span><div><h3>Journeys</h3><p>Itineraries built around you, down to the last detail.</p></div></li>
+          <li class="reveal"><span class="num">04</span><div><h3>Rare acquisitions</h3><p>Sought-after handbags, watches and collectibles — without the wait.</p></div></li>
+          <li class="reveal"><span class="num">05</span><div><h3>Exclusive real estate</h3><p>Distinguished homes worldwide, found and secured.</p></div></li>
+          <li class="reveal"><span class="num">06</span><div><h3>Anything else</h3><p>If it can be arranged, we will arrange it.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- NO MEMBERSHIP -->
+    <section class="sec sec--statement" id="model">
+      <div class="wrap">
+        <p class="eyebrow reveal">How we’re different</p>
+        <h2 class="statement reveal">No membership.<br>No retainer.<br><em>Only what we do for you.</em></h2>
+        <p class="body reveal">Most concierge services begin with an annual fee, before you know how they’ll help. We work differently. You pay per task — no commitments, no subscriptions, no hidden terms.</p>
+        <p class="body body--dim reveal">We are confident in our standard. So we let you judge it in action.</p>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="sec" id="how">
+      <div class="wrap">
+        <p class="eyebrow reveal">How it works</p>
+        <h2 class="display reveal">Five steps.<br><em>You only decide.</em></h2>
+
+        <ol class="steps">
+          <li class="reveal"><span class="step-n">1</span><div><h3>Your request</h3><p>Tell us what you need. Submit a request or message us directly.</p></div></li>
+          <li class="reveal"><span class="step-n">2</span><div><h3>Your personal manager</h3><p>They reach out, clarify the details and propose a solution.</p></div></li>
+          <li class="reveal"><span class="step-n">3</span><div><h3>One clear price</h3><p>A finished proposal with the total cost, everything included. Often better than booking on your own.</p></div></li>
+          <li class="reveal"><span class="step-n">4</span><div><h3>We take care of everything</h3><p>Negotiation, bookings, logistics, details. You’re kept informed at every stage.</p></div></li>
+          <li class="reveal"><span class="step-n">5</span><div><h3>You judge the result</h3><p>Your first task is the best way to know us. You’ll return because you want to — not because you prepaid.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONFIDENTIALITY + CTA -->
+    <section class="sec sec--final" id="request">
+      <div class="wrap">
+        <p class="eyebrow reveal">Confidentiality</p>
+        <h2 class="display reveal">Your requests, purchases and personal information<br><em>stay strictly between us.</em></h2>
+
+        <a class="btn reveal" id="ctaMain" href="mailto:hello@example.com?subject=Request">Make your first request</a>
+        <p class="small reveal">A personal manager will reply to you directly.</p>
+      </div>
+      <footer class="foot">© <span id="year"></span> Private Concierge</footer>
+    </section>
+  </main>
+
+  <!-- Floating CTA (appears after the intro) -->
+  <a class="fab" id="fab" href="mailto:hello@example.com?subject=Request">Request</a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
