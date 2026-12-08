@@ -12,4 +12,5 @@ worker
 video
 images/concierge.png
 README.md
+CNAME
 .wrangler

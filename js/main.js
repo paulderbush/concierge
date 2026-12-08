@@ -7,11 +7,12 @@
   const WIDE_MQ = window.matchMedia('(min-aspect-ratio: 1/1) and (min-width: 700px)');
 
   /* Request form: submissions go to the Cloudflare Worker (worker/worker.js) which forwards them to Telegram.
-     On the Cloudflare-hosted site this is the same-origin /api/request. On GitHub Pages there is no API,
-     so set REMOTE_ENDPOINT to the Worker's full URL there; while it is empty the form falls back to opening
-     a pre-filled email to FALLBACK_EMAIL. */
+     On the Cloudflare-hosted site (*.workers.dev) this is the same-origin /api/request. On any other host
+     (GitHub Pages, the custom domain) set REMOTE_ENDPOINT to the Worker's full URL, e.g.
+     'https://concierge.<account>.workers.dev/api/request'. While it is empty the form falls back to
+     opening a pre-filled email to FALLBACK_EMAIL. */
   const REMOTE_ENDPOINT = '';
-  const FORM_ENDPOINT = location.hostname.endsWith('github.io') ? REMOTE_ENDPOINT : '/api/request';
+  const FORM_ENDPOINT = location.hostname.endsWith('workers.dev') ? '/api/request' : REMOTE_ENDPOINT;
   const FALLBACK_EMAIL = 'hello@example.com';
   const EASE = 0.14;                             // scroll smoothing (0..1, higher = snappier)
   const READY_FRAMES = 24;                       // hide loader once this many frames are in

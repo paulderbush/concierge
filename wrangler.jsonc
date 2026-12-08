@@ -15,7 +15,7 @@
   "vars": {
     "TELEGRAM_CHAT_ID": "-5357509099",
     // Extra origins allowed to post to the API (the Worker's own origin is always allowed).
-    "ALLOWED_ORIGINS": "https://paulderbush.github.io"
+    "ALLOWED_ORIGINS": "https://paradiseconcierge.co.uk,https://www.paradiseconcierge.co.uk,https://paulderbush.github.io"
   }
   // TELEGRAM_BOT_TOKEN is a secret: set it in Cloudflare → Worker → Settings → Variables and Secrets.
 }
