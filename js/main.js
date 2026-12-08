@@ -215,6 +215,30 @@
   const contactField = form.querySelector('[data-field="contact"]');
   const contactLabel = document.getElementById('contactLabel');
   let lastFocus = null;
+  const panelEl = modal.querySelector('.modal__panel');
+  const vv = window.visualViewport;
+
+  /* Keep the modal inside the *visible* viewport: on phones the on-screen keyboard shrinks the visual
+     viewport but not the layout viewport, which used to hide the field being typed in. */
+  function fitModal() {
+    if (!vv) return;
+    modal.style.setProperty('--vvh', vv.height + 'px');
+    modal.style.setProperty('--vvt', vv.offsetTop + 'px');
+    modal.classList.toggle('kb', window.innerHeight - vv.height - vv.offsetTop > 120);
+  }
+  function revealField(el) {
+    const f = el && el.closest && el.closest('.field');
+    if (!f || modal.hidden) return;
+    // wait for the keyboard animation, then scroll the panel so the field sits in the upper-middle
+    [260, 600].forEach(ms => setTimeout(() => {
+      const pr = panelEl.getBoundingClientRect(), fr = f.getBoundingClientRect();
+      const visibleH = pr.height;
+      const want = pr.top + visibleH * 0.28;               // where the field's top should land
+      panelEl.scrollBy({ top: fr.top - want, behavior: 'smooth' });
+    }, ms));
+  }
+  if (vv) { vv.addEventListener('resize', fitModal); vv.addEventListener('scroll', fitModal); }
+  modal.addEventListener('focusin', e => { if (e.target.matches('input:not([type=radio]), select, textarea')) revealField(e.target); });
 
   const METHODS = {
     phone:    { label: 'Phone number',      type: 'tel',   mode: 'tel',   ac: 'tel',   ph: '+1 555 123 4567' },
@@ -233,6 +257,7 @@
   function openModal() {
     lastFocus = document.activeElement;
     modal.hidden = false;
+    fitModal();
     document.documentElement.classList.add('modal-open');
     requestAnimationFrame(() => modal.classList.add('is-open'));
     setTimeout(() => { if (!done.hidden) return; fName.focus({ preventScroll: true }); }, 350);

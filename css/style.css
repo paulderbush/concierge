@@ -198,11 +198,11 @@ em{font-style:italic;color:var(--gold)}
 /* ---------- Request modal ---------- */
 [hidden]{display:none!important}
 html.modal-open,html.modal-open body{overflow:hidden}
-.modal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .35s ease}
+.modal{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .35s ease}
 .modal.is-open{opacity:1}
-.modal__backdrop{position:absolute;inset:0;background:rgba(4,2,3,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.modal__backdrop{position:fixed;inset:0;background:rgba(4,2,3,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .modal__panel{
-  position:relative;width:100%;max-width:560px;max-height:94vh;max-height:94svh;overflow-y:auto;overscroll-behavior:contain;
+  position:relative;width:100%;max-width:560px;max-height:calc(100% - 8px);overflow-y:auto;overscroll-behavior:contain;scroll-padding:24px 0;
   background:radial-gradient(120% 60% at 100% 0%,rgba(74,17,24,.5),rgba(12,7,8,0) 62%),#0c0708;
   border:1px solid rgba(216,189,138,.24);border-bottom:0;border-radius:22px 22px 0 0;
   padding:36px 26px calc(28px + env(safe-area-inset-bottom));
@@ -210,6 +210,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
   box-shadow:0 -20px 80px rgba(0,0,0,.6);
 }
 .modal.is-open .modal__panel{transform:none}
+.modal.kb .modal__panel{padding-bottom:24px}
 .modal__close{position:absolute;top:14px;right:14px;width:40px;height:40px;background:none;border:0;cursor:pointer;z-index:2}
 .modal__close span{position:absolute;left:11px;top:19px;width:18px;height:1px;background:var(--gold)}
 .modal__close span:first-child{transform:rotate(45deg)}
@@ -268,7 +269,7 @@ button.btn{cursor:pointer;font-family:var(--sans)}
 
 @media (min-width:640px){
   .modal{align-items:center}
-  .modal__panel{border:1px solid rgba(216,189,138,.26);border-radius:3px;padding:56px 56px 46px;max-height:92vh;transform:translateY(28px)}
+  .modal__panel{border:1px solid rgba(216,189,138,.26);border-radius:3px;padding:56px 56px 46px;max-height:min(92%,860px);transform:translateY(28px)}
   .chips{grid-template-columns:repeat(4,1fr)}
   .chip span{padding:14px 4px;font-size:11px;letter-spacing:.14em}
 }
