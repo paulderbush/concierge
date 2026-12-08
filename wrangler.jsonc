@@ -1,0 +1,21 @@
+{
+  // One Cloudflare Worker that serves the whole site (static assets)
+  // and handles the request form at POST /api/request.
+  "name": "concierge",
+  "main": "worker/worker.js",
+  "compatibility_date": "2025-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    // Only /api/* runs the Worker code; everything else is served as static files.
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "TELEGRAM_CHAT_ID": "-5357509099",
+    // Extra origins allowed to post to the API (the Worker's own origin is always allowed).
+    "ALLOWED_ORIGINS": "https://paulderbush.github.io"
+  }
+  // TELEGRAM_BOT_TOKEN is a secret: set it in Cloudflare → Worker → Settings → Variables and Secrets.
+}

@@ -1,0 +1,15 @@
+# Files in the repo root that must NOT be published as part of the site
+.assetsignore
+.git
+.github
+.gitignore
+node_modules
+wrangler.jsonc
+wrangler.toml
+package.json
+package-lock.json
+worker
+video
+images/concierge.png
+README.md
+.wrangler

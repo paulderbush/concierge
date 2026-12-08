@@ -8,8 +8,10 @@
  * Configuration (Cloudflare → Worker → Settings → Variables and Secrets):
  *   TELEGRAM_BOT_TOKEN  (Secret)  token from @BotFather
  *   TELEGRAM_CHAT_ID    (Text)    id of the chat that receives requests
- *   ALLOWED_ORIGINS     (Text)    comma-separated site origins allowed to post,
- *                                 e.g. https://paulderbush.github.io
+ *   ALLOWED_ORIGINS     (Text)    extra site origins allowed to post, comma-separated
+ *                                 (the Worker's own origin is always allowed)
+ *
+ * The same Worker also serves the static site (binding ASSETS); only /api/* reaches this code.
  */
 
 const INTERESTS = [
@@ -86,8 +88,14 @@ function buildMessage(v, page) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname !== '/api/request') {
+      return env.ASSETS ? env.ASSETS.fetch(request) : json(404, { ok: false, error: 'not_found' }, '');
+    }
+
     const origin = request.headers.get('Origin') || '';
     const allowed = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
+    allowed.push(url.origin);
     const originOk = allowed.includes(origin);
 
     if (request.method === 'OPTIONS') {

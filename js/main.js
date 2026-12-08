@@ -6,10 +6,12 @@
   const FRAME_DIRS = { v: 'assets/frames', h: 'assets/frames-h' };   // v = vertical (phones), h = horizontal (desktop)
   const WIDE_MQ = window.matchMedia('(min-aspect-ratio: 1/1) and (min-width: 700px)');
 
-  /* Request form: where submissions go.
-     Set FORM_ENDPOINT to a URL that accepts a JSON POST (e.g. https://formspree.io/f/xxxxxxx).
-     While it is empty the form falls back to opening a pre-filled email to FALLBACK_EMAIL. */
-  const FORM_ENDPOINT = '';
+  /* Request form: submissions go to the Cloudflare Worker (worker/worker.js) which forwards them to Telegram.
+     On the Cloudflare-hosted site this is the same-origin /api/request. On GitHub Pages there is no API,
+     so set REMOTE_ENDPOINT to the Worker's full URL there; while it is empty the form falls back to opening
+     a pre-filled email to FALLBACK_EMAIL. */
+  const REMOTE_ENDPOINT = '';
+  const FORM_ENDPOINT = location.hostname.endsWith('github.io') ? REMOTE_ENDPOINT : '/api/request';
   const FALLBACK_EMAIL = 'hello@example.com';
   const EASE = 0.14;                             // scroll smoothing (0..1, higher = snappier)
   const READY_FRAMES = 24;                       // hide loader once this many frames are in
