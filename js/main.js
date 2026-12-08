@@ -15,7 +15,6 @@
   const FORM_ENDPOINT = location.hostname.endsWith('workers.dev') ? '/api/request' : REMOTE_ENDPOINT;
   const FALLBACK_EMAIL = 'hello@example.com';
   const EASE = 0.14;                             // scroll smoothing (0..1, higher = snappier)
-  const READY_FRAMES = 24;                       // hide loader once this many frames are in
 
   const hero = document.getElementById('hero');
   const canvas = document.getElementById('canvas');
@@ -38,22 +37,48 @@
   let loaded = 0;
   let ready = false;
 
-  function markLoaded() {
+  /* The intro loader stays up until EVERYTHING for the current layout is in: every scroll frame,
+     every section image (decoded), and the fonts - so the page is fully ready when it opens. */
+  const sectionImgs = [...document.querySelectorAll('.panel__img, .feature__img')];
+  let imgsDone = 0;
+  let framesDone = 0;
+  let fontsDone = false;
+  const TOTAL = FRAME_COUNT + sectionImgs.length + 1;
+
+  function finishLoader() {
+    if (ready) return;
+    ready = true;
+    loaderBar.style.width = '100%';
+    needsDraw = true;
+    setTimeout(() => loader.classList.add('is-done'), 150);
+  }
+  function progress() {
+    const done = framesDone + imgsDone + (fontsDone ? 1 : 0);
+    loaderBar.style.width = Math.min(100, (done / TOTAL) * 100) + '%';
+    if (done >= TOTAL) finishLoader();
+  }
+  function markLoaded(set) {
     loaded++;
-    loaderBar.style.width = Math.min(100, (loaded / READY_FRAMES) * 100) + '%';
-    if (!ready && loaded >= READY_FRAMES) {
-      ready = true;
-      loader.classList.add('is-done');
-    }
+    if (set === mode) { framesDone++; progress(); }
     if (loaded === 1) needsDraw = true;
   }
+
+  sectionImgs.forEach(img => {
+    img.loading = 'eager';
+    const fin = () => { imgsDone++; progress(); };
+    const settle = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(fin);
+    if (img.complete && img.naturalWidth) settle();
+    else { img.addEventListener('load', settle, { once: true }); img.addEventListener('error', fin, { once: true }); }
+  });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve())
+    .then(() => { fontsDone = true; progress(); });
 
   function loadFrame(set, i) {
     return new Promise(resolve => {
       const img = new Image();
       img.decoding = 'async';
-      img.onload = () => { framesBy[set][i] = img; markLoaded(); resolve(); };
-      img.onerror = () => resolve();
+      img.onload = () => { framesBy[set][i] = img; markLoaded(set); resolve(); };
+      img.onerror = () => { if (set === mode) { framesDone++; progress(); } resolve(); };
       img.src = `${FRAME_DIRS[set]}/f_${String(i + 1).padStart(3, '0')}.webp`;
     });
   }
@@ -77,7 +102,7 @@
   }
 
   // safety: never trap the user behind the loader
-  setTimeout(() => { if (!ready) { ready = true; loader.classList.add('is-done'); } }, 4500);
+  setTimeout(finishLoader, 25000);
 
   /* ---------- Canvas drawing ---------- */
   let cw = 0, ch = 0, needsDraw = true, lastDrawn = -1;
@@ -192,8 +217,10 @@
     if (next === mode) return;
     mode = next;
     frames = framesBy[mode];
+    framesDone = frames.filter(Boolean).length;
     needsDraw = true;
     loadAll(mode);
+    progress();
   }
 
   resize();
